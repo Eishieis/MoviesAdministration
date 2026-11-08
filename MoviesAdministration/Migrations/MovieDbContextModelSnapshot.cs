@@ -17,7 +17,7 @@ namespace MoviesAdministration.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.12")
+                .HasAnnotation("ProductVersion", "10.0.14")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -99,6 +99,46 @@ namespace MoviesAdministration.Migrations
                     b.ToTable("Movies");
                 });
 
+            modelBuilder.Entity("MoviesAdministration.Models.MovieReview", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CriticId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<bool>("IsPublished")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("MovieId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("PublishedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Rating")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ReviewText")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MovieId", "CriticId")
+                        .IsUnique();
+
+                    b.ToTable("MovieReviews");
+                });
+
             modelBuilder.Entity("MoviesAdministration.Models.Movie", b =>
                 {
                     b.HasOne("MoviesAdministration.Models.AudienceRating", "AudienceRating")
@@ -118,6 +158,17 @@ namespace MoviesAdministration.Migrations
                     b.Navigation("Genre");
                 });
 
+            modelBuilder.Entity("MoviesAdministration.Models.MovieReview", b =>
+                {
+                    b.HasOne("MoviesAdministration.Models.Movie", "Movie")
+                        .WithMany("Reviews")
+                        .HasForeignKey("MovieId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Movie");
+                });
+
             modelBuilder.Entity("MoviesAdministration.Models.AudienceRating", b =>
                 {
                     b.Navigation("Movies");
@@ -126,6 +177,11 @@ namespace MoviesAdministration.Migrations
             modelBuilder.Entity("MoviesAdministration.Models.Genre", b =>
                 {
                     b.Navigation("Movies");
+                });
+
+            modelBuilder.Entity("MoviesAdministration.Models.Movie", b =>
+                {
+                    b.Navigation("Reviews");
                 });
 #pragma warning restore 612, 618
         }

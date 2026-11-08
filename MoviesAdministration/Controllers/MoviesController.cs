@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using MoviesAdministration.Data;
@@ -12,6 +13,7 @@ using System.Threading.Tasks;
 
 namespace MoviesAdministration.Controllers
 {
+    [Authorize(Roles = "administrator,critic")]
     public class MoviesController : Controller
     {
         private readonly MovieDbContext _context;
@@ -69,6 +71,7 @@ namespace MoviesAdministration.Controllers
             }
         }
 
+        // Both administrators and critics can view movies.
         public async Task<IActionResult> Index(bool openCreate = false)
         {
             var movies = await _context.Movies
@@ -82,6 +85,7 @@ namespace MoviesAdministration.Controllers
             return View(movies);
         }
 
+        // Display movie details and total published reviews.
         public async Task<IActionResult> DetailsModal(int id)
         {
             var movie = await _context.Movies
@@ -94,9 +98,15 @@ namespace MoviesAdministration.Controllers
                 return NotFound();
             }
 
+            ViewBag.PublishedReviewCount = await _context.MovieReviews
+                .CountAsync(r =>
+                    r.MovieId == id &&
+                    r.IsPublished);
+
             return PartialView("moviedetails", movie);
         }
 
+        // Display movie poster images.
         public async Task<IActionResult> Image(
             string? blobName,
             CancellationToken cancellationToken)
@@ -122,6 +132,8 @@ namespace MoviesAdministration.Controllers
                 image.Details.ContentType ?? "application/octet-stream");
         }
 
+        // Only administrators can create movies.
+        [Authorize(Roles = "administrator")]
         public async Task<IActionResult> Create()
         {
             await LoadMovieOptionsAsync();
@@ -133,6 +145,7 @@ namespace MoviesAdministration.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "administrator")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(
             Movie movie,
@@ -169,11 +182,14 @@ namespace MoviesAdministration.Controllers
             }
 
             _context.Movies.Add(movie);
+
             await _context.SaveChangesAsync();
 
             return Json(new { success = true });
         }
 
+        // Only administrators can edit movies.
+        [Authorize(Roles = "administrator")]
         public async Task<IActionResult> Edit(int id)
         {
             var movie = await _context.Movies.FindAsync(id);
@@ -189,6 +205,7 @@ namespace MoviesAdministration.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "administrator")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(
             int id,
@@ -257,6 +274,8 @@ namespace MoviesAdministration.Controllers
             return Json(new { success = true });
         }
 
+        // Only administrators can delete movies.
+        [Authorize(Roles = "administrator")]
         public async Task<IActionResult> Delete(int id)
         {
             var movie = await _context.Movies.FindAsync(id);
@@ -269,7 +288,9 @@ namespace MoviesAdministration.Controllers
             return PartialView("moviedelete", movie);
         }
 
-        [HttpPost, ActionName("Delete")]
+        [HttpPost]
+        [ActionName("Delete")]
+        [Authorize(Roles = "administrator")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
@@ -281,6 +302,7 @@ namespace MoviesAdministration.Controllers
             }
 
             _context.Movies.Remove(movie);
+
             await _context.SaveChangesAsync();
 
             return Json(new { success = true });

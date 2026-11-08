@@ -1,0 +1,78 @@
+﻿@model MoviesAdministration.ViewModels.ReviewFormViewModel
+
+@{
+    ViewData["Title"] = "Write a Review";
+}
+
+<div class="container py-4">
+
+    <h1>Write a Movie Review</h1>
+
+    <p class="text-muted">
+        Share your thoughts about @ViewBag.MovieTitle.
+    </p>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form asp-action="Create" method="post">
+
+                <input type="hidden" asp-for="MovieId" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Rating" class="form-label">
+                        Rating (0–5)
+                    </label>
+
+                    <input asp-for="Rating"
+                           type="number"
+                           min="0"
+                           max="5"
+                           class="form-control" />
+
+                    <span asp-validation-for="Rating"
+                          class="text-danger">
+                    </span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ReviewText" class="form-label">
+                        Your Review
+                    </label>
+
+                    <textarea asp-for="ReviewText"
+                              class="form-control"
+                              rows="6"
+                              maxlength="1000"
+                              placeholder="Write your movie review here...">
+                    </textarea>
+
+                    <span asp-validation-for="ReviewText"
+                          class="text-danger">
+                    </span>
+
+                    <small class="text-muted">
+                        Maximum 1,000 characters.
+                    </small>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Save Draft
+                </button>
+
+                <a asp-controller="Movies"
+                   asp-action="Index"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

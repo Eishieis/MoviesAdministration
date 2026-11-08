@@ -87,6 +87,11 @@
                     @Model.ReleaseDate.ToString("MMMM dd, yyyy")
                 </dd>
 
+                <dt class="col-sm-4">Published Reviews</dt>
+                <dd class="col-sm-8">
+                    @ViewBag.PublishedReviewCount
+                </dd>
+
             </dl>
         </div>
 
@@ -94,9 +99,21 @@
 </div>
 
 <div class="modal-footer">
+
+    @if (User.IsInRole("critic"))
+    {
+        <a asp-controller="Reviews"
+           asp-action="Create"
+           asp-route-movieId="@Model.Id"
+           class="btn btn-primary btn-sm">
+            Write a Review
+        </a>
+    }
+
     <button type="button"
             class="btn btn-secondary btn-sm"
             data-bs-dismiss="modal">
         Close
     </button>
+
 </div>

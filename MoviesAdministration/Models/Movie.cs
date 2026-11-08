@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace MoviesAdministration.Models
@@ -20,6 +21,9 @@ namespace MoviesAdministration.Models
         public int AudienceRatingId { get; set; }
 
         public AudienceRating? AudienceRating { get; set; }
+
+        public ICollection<MovieReview> Reviews { get; set; }
+            = new List<MovieReview>();
 
         [Range(0, 10)]
         public int RuntimeHours { get; set; }

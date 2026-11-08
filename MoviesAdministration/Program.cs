@@ -1,3 +1,4 @@
+using Auth0.AspNetCore.Authentication;
 using Microsoft.EntityFrameworkCore;
 using MoviesAdministration.Data;
 
@@ -10,6 +11,13 @@ builder.Services.AddDbContext<MovieDbContext>(options =>
         builder.Configuration.GetConnectionString("MovieDatabase")));
 
 builder.Services.AddSingleton<MoviesAdministration.Services.BlobStorageService>();
+
+builder.Services.AddAuth0WebAppAuthentication(options =>
+{
+    options.Domain = builder.Configuration["Auth0:Domain"]!;
+    options.ClientId = builder.Configuration["Auth0:ClientId"]!;
+});
+
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
@@ -23,6 +31,8 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 

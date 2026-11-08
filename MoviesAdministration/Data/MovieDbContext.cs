@@ -16,6 +16,8 @@ namespace MoviesAdministration.Data
 
         public DbSet<AudienceRating> AudienceRatings { get; set; }
 
+        public DbSet<MovieReview> MovieReviews { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -31,6 +33,15 @@ namespace MoviesAdministration.Data
                 .WithMany(a => a.Movies)
                 .HasForeignKey(m => m.AudienceRatingId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<MovieReview>()
+                .HasOne(r => r.Movie)
+                .WithMany(m => m.Reviews)
+                .HasForeignKey(r => r.MovieId);
+
+            modelBuilder.Entity<MovieReview>()
+                .HasIndex(r => new { r.MovieId, r.CriticId })
+                .IsUnique();
         }
     }
 }

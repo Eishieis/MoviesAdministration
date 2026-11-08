@@ -1,0 +1,107 @@
+﻿@model IEnumerable<MoviesAdministration.Models.MovieReview>
+
+@{
+    ViewData["Title"] = "My Reviews";
+}
+
+<div class="container py-4">
+
+    <h1>My Reviews</h1>
+
+    <p class="text-muted">
+        Manage your movie reviews and drafts.
+    </p>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            @if (!Model.Any())
+            {
+                <p class="text-muted">
+                    You haven't written any reviews yet.
+                </p>
+            }
+            else
+            {
+                <table class="table table-striped table-hover">
+
+                    <thead>
+                        <tr>
+                            <th>Movie</th>
+                            <th>Rating</th>
+                            <th>Review</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var review in Model)
+                        {
+                            <tr>
+                                <td>@review.Movie?.Title</td>
+
+                                <td>@review.Rating / 5</td>
+
+                                <td>@review.ReviewText</td>
+
+                                <td>
+                                    @if (review.IsPublished)
+                                    {
+                                        <span class="badge bg-success">
+                                            Published
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark">
+                                            Draft
+                                        </span>
+                                    }
+                                </td>
+
+                                <td>
+                                    @if (!review.IsPublished)
+                                    {
+                                        <a asp-action="Edit"
+                                           asp-route-id="@review.Id"
+                                           class="btn btn-warning btn-sm">
+                                            Edit
+                                        </a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-id="@review.Id"
+                                           class="btn btn-danger btn-sm">
+                                            Delete
+                                        </a>
+
+                                        <form asp-action="Publish"
+                                              asp-route-id="@review.Id"
+                                              method="post"
+                                              class="d-inline">
+
+                                            <button type="submit"
+                                                    class="btn btn-success btn-sm">
+                                                Publish
+                                            </button>
+
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">
+                                            Published reviews are locked.
+                                        </span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            }
+
+        </div>
+    </div>
+
+</div>

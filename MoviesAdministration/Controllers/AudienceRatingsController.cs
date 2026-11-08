@@ -1,9 +1,10 @@
-
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MoviesAdministration.Models;
 using MoviesAdministration.Data;
 
+[Authorize(Roles = "administrator")]
 public class AudienceRatingsController : Controller
 {
     private readonly MovieDbContext _context;
@@ -13,13 +14,11 @@ public class AudienceRatingsController : Controller
         _context = context;
     }
 
-    // GET: AUDIENCERATINGS
-    public async Task<IActionResult> Index()    
+    public async Task<IActionResult> Index()
     {
         return View(await _context.AudienceRatings.ToListAsync());
     }
 
-    // GET: AUDIENCERATINGS/Details/5
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)
@@ -29,6 +28,7 @@ public class AudienceRatingsController : Controller
 
         var audiencerating = await _context.AudienceRatings
             .FirstOrDefaultAsync(m => m.Id == id);
+
         if (audiencerating == null)
         {
             return NotFound();
@@ -37,29 +37,27 @@ public class AudienceRatingsController : Controller
         return View(audiencerating);
     }
 
-    // GET: AUDIENCERATINGS/Create
     public IActionResult Create()
     {
         return View();
     }
 
-    // POST: AUDIENCERATINGS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,Name,Movies")] AudienceRating audiencerating)
+    public async Task<IActionResult> Create(
+        [Bind("Id,Name,Movies")] AudienceRating audiencerating)
     {
         if (ModelState.IsValid)
         {
             _context.Add(audiencerating);
             await _context.SaveChangesAsync();
+
             return RedirectToAction(nameof(Index));
         }
+
         return View(audiencerating);
     }
 
-    // GET: AUDIENCERATINGS/Edit/5
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -68,19 +66,20 @@ public class AudienceRatingsController : Controller
         }
 
         var audiencerating = await _context.AudienceRatings.FindAsync(id);
+
         if (audiencerating == null)
         {
             return NotFound();
         }
+
         return View(audiencerating);
     }
 
-    // POST: AUDIENCERATINGS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,Name,Movies")] AudienceRating audiencerating)
+    public async Task<IActionResult> Edit(
+        int? id,
+        [Bind("Id,Name,Movies")] AudienceRating audiencerating)
     {
         if (id != audiencerating.Id)
         {
@@ -105,12 +104,13 @@ public class AudienceRatingsController : Controller
                     throw;
                 }
             }
+
             return RedirectToAction(nameof(Index));
         }
+
         return View(audiencerating);
     }
 
-    // GET: AUDIENCERATINGS/Delete/5
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -120,6 +120,7 @@ public class AudienceRatingsController : Controller
 
         var audiencerating = await _context.AudienceRatings
             .FirstOrDefaultAsync(m => m.Id == id);
+
         if (audiencerating == null)
         {
             return NotFound();
@@ -128,18 +129,19 @@ public class AudienceRatingsController : Controller
         return View(audiencerating);
     }
 
-    // POST: AUDIENCERATINGS/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int? id)
     {
         var audiencerating = await _context.AudienceRatings.FindAsync(id);
+
         if (audiencerating != null)
         {
             _context.AudienceRatings.Remove(audiencerating);
         }
 
         await _context.SaveChangesAsync();
+
         return RedirectToAction(nameof(Index));
     }
 

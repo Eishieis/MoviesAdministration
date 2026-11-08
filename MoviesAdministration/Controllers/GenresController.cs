@@ -1,9 +1,10 @@
-
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MoviesAdministration.Models;
 using MoviesAdministration.Data;
 
+[Authorize(Roles = "administrator")]
 public class GenresController : Controller
 {
     private readonly MovieDbContext _context;
@@ -13,13 +14,11 @@ public class GenresController : Controller
         _context = context;
     }
 
-    // GET: GENRES
-    public async Task<IActionResult> Index()    
+    public async Task<IActionResult> Index()
     {
         return View(await _context.Genres.ToListAsync());
     }
 
-    // GET: GENRES/Details/5
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)
@@ -29,6 +28,7 @@ public class GenresController : Controller
 
         var genre = await _context.Genres
             .FirstOrDefaultAsync(m => m.Id == id);
+
         if (genre == null)
         {
             return NotFound();
@@ -37,29 +37,27 @@ public class GenresController : Controller
         return View(genre);
     }
 
-    // GET: GENRES/Create
     public IActionResult Create()
     {
         return View();
     }
 
-    // POST: GENRES/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,Name,Movies")] Genre genre)
+    public async Task<IActionResult> Create(
+        [Bind("Id,Name,Movies")] Genre genre)
     {
         if (ModelState.IsValid)
         {
             _context.Add(genre);
             await _context.SaveChangesAsync();
+
             return RedirectToAction(nameof(Index));
         }
+
         return View(genre);
     }
 
-    // GET: GENRES/Edit/5
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -68,19 +66,20 @@ public class GenresController : Controller
         }
 
         var genre = await _context.Genres.FindAsync(id);
+
         if (genre == null)
         {
             return NotFound();
         }
+
         return View(genre);
     }
 
-    // POST: GENRES/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,Name,Movies")] Genre genre)
+    public async Task<IActionResult> Edit(
+        int? id,
+        [Bind("Id,Name,Movies")] Genre genre)
     {
         if (id != genre.Id)
         {
@@ -105,12 +104,13 @@ public class GenresController : Controller
                     throw;
                 }
             }
+
             return RedirectToAction(nameof(Index));
         }
+
         return View(genre);
     }
 
-    // GET: GENRES/Delete/5
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -120,6 +120,7 @@ public class GenresController : Controller
 
         var genre = await _context.Genres
             .FirstOrDefaultAsync(m => m.Id == id);
+
         if (genre == null)
         {
             return NotFound();
@@ -128,18 +129,19 @@ public class GenresController : Controller
         return View(genre);
     }
 
-    // POST: GENRES/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int? id)
     {
         var genre = await _context.Genres.FindAsync(id);
+
         if (genre != null)
         {
             _context.Genres.Remove(genre);
         }
 
         await _context.SaveChangesAsync();
+
         return RedirectToAction(nameof(Index));
     }
 
