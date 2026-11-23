@@ -14,3 +14,4 @@ namespace MoviesAdministration.ViewModels
         public string ReviewText { get; set; } = string.Empty;
     }
 }
+

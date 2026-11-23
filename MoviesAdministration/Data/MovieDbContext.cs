@@ -18,6 +18,8 @@ namespace MoviesAdministration.Data
 
         public DbSet<MovieReview> MovieReviews { get; set; }
 
+        public DbSet<UserSnapshot> UserSnapshots { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);

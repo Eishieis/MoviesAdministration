@@ -278,7 +278,7 @@ namespace MoviesAdministration.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // Publish an existing draft.
+        // Publish 
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Publish(int id)

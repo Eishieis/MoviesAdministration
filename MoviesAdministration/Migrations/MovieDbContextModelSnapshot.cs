@@ -139,6 +139,38 @@ namespace MoviesAdministration.Migrations
                     b.ToTable("MovieReviews");
                 });
 
+            modelBuilder.Entity("MoviesAdministration.Models.UserSnapshot", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Auth0UserId")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
+                    b.Property<DateTime>("LastLoginAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Auth0UserId")
+                        .IsUnique();
+
+                    b.ToTable("UserSnapshot");
+                });
+
             modelBuilder.Entity("MoviesAdministration.Models.Movie", b =>
                 {
                     b.HasOne("MoviesAdministration.Models.AudienceRating", "AudienceRating")

@@ -71,7 +71,7 @@ namespace MoviesAdministration.Controllers
             }
         }
 
-        // Both administrators and critics can view movies.
+        // Both a and c can view movies.
         public async Task<IActionResult> Index(bool openCreate = false)
         {
             var movies = await _context.Movies
@@ -188,7 +188,7 @@ namespace MoviesAdministration.Controllers
             return Json(new { success = true });
         }
 
-        // Only administrators can edit movies.
+        // administrators.
         [Authorize(Roles = "administrator")]
         public async Task<IActionResult> Edit(int id)
         {
