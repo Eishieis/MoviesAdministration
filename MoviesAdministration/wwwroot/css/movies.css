@@ -1,11 +1,14 @@
-﻿.movie-index {
+﻿/* Main movie index text styling */
+.movie-index {
     color: #212529;
 }
 
+    /* Adjusts the table font size */
     .movie-index .table {
         font-size: 0.9rem;
     }
 
+/* Styles the table headers */
 .movie-table th {
     padding: 12px;
     font-size: 0.82rem;
@@ -13,14 +16,17 @@
     white-space: nowrap;
 }
 
+/* Styles the table cells */
 .movie-table td {
     padding: 9px 12px;
 }
 
+/* Sets the height of each movie row */
 .movie-table tbody tr {
     height: 78px;
 }
 
+/* Sets the size and appearance of movie thumbnails */
 .movie-thumbnail {
     display: block;
     width: 42px;
@@ -30,38 +36,46 @@
     border-radius: 3px;
 }
 
+/* Adjusts badge text thickness */
 .movie-index .badge {
     font-weight: 500;
 }
 
+/* Prevents buttons from wrapping text */
 .movie-index .btn {
     white-space: nowrap;
     border-radius: 4px;
 }
 
+/* Sets warning button text color */
 .movie-index .btn-warning {
     color: #212529;
 }
 
+/* Customizes the delete button */
 .movie-index .btn-danger {
     background-color: #b83227;
     border-color: #b83227;
 }
 
+/* Styles the movie details modal */
 .movie-details-modal .modal-content {
     border: 1px solid #dee2e6;
     border-radius: 6px;
 }
 
+/* Adjusts modal header and footer spacing */
 .movie-details-modal .modal-header,
 .movie-details-modal .modal-footer {
     padding: 12px 18px;
 }
 
+/* Adjusts modal body spacing */
 .movie-details-modal .modal-body {
     padding: 20px;
 }
 
+/* Sets the default movie poster size */
 .movie-modal-poster {
     display: block;
     width: 110px;
@@ -71,16 +85,19 @@
     border-radius: 4px;
 }
 
+/* Styles modal field labels */
 .movie-details-modal dt {
     font-size: 0.9rem;
     font-weight: 600;
 }
 
+/* Styles modal field values */
 .movie-details-modal dd {
     font-size: 0.95rem;
     overflow-wrap: anywhere;
 }
 
+/* Adjusts table and poster sizes on smaller screens */
 @media (max-width: 768px) {
     .movie-table {
         min-width: 850px;
@@ -91,17 +108,21 @@
         height: 125px;
     }
 }
+
+/* Sets the movie index background and text colors */
 .movie-index {
     background-color: #111a13;
     color: #f3f0df;
 }
 
+    /* Changes heading colors */
     .movie-index h1,
     .movie-index h2,
     .movie-index h3 {
         color: #ead9b7;
     }
 
+    /* Sets table colors and borders */
     .movie-index .table {
         --bs-table-color: #34291d;
         --bs-table-bg: #ead9b7;
@@ -112,17 +133,20 @@
         --bs-table-hover-color: #34291d;
     }
 
+        /* Styles table headers */
         .movie-index .table thead th {
             background-color: #405735;
             color: #ffffff;
             border-color: #536947;
         }
 
+        /* Styles table cell text and borders */
         .movie-index .table tbody td {
             color: #34291d;
             border-color: #c9b58e;
         }
 
+    /* Customizes success and primary buttons */
     .movie-index .btn-success,
     .movie-index .btn-primary {
         background-color: #637e43;
@@ -130,6 +154,7 @@
         color: #ffffff;
     }
 
+        /* Changes button colors when hovered */
         .movie-index .btn-success:hover,
         .movie-index .btn-primary:hover {
             background-color: #486237;
@@ -137,45 +162,53 @@
             color: #ffffff;
         }
 
+    /* Customizes warning buttons */
     .movie-index .btn-warning {
         background-color: #d9c29a;
         border-color: #bda77f;
         color: #34291d;
     }
 
+    /* Customizes danger buttons */
     .movie-index .btn-danger {
         background-color: #91483d;
         border-color: #91483d;
         color: #ffffff;
     }
 
+/* Sets the movie modal background and text colors */
 #movieModal .modal-content {
     background-color: #ead9b7;
     color: #34291d;
     border-color: #bda77f;
 }
 
+/* Styles the modal header */
 #movieModal .modal-header {
     background-color: #d9c29a;
     color: #34291d;
     border-color: #bda77f;
 }
 
+/* Sets modal title, body, and label text colors */
 #movieModal .modal-title,
 #movieModal .modal-body,
 #movieModal label {
     color: #34291d;
 }
 
+/* Sets the modal body background */
 #movieModal .modal-body {
     background-color: #ead9b7;
 }
 
+/* Styles the modal footer */
 #movieModal .modal-footer {
     background-color: #dfcba7;
     border-color: #bda77f;
 }
 
+/* Styles modal input fields and dropdowns */
 #movieModal .form-control,
 #movieModal .form-select {
     background-color: #fff8e9;
@@ -183,15 +216,19 @@
     border-color: #bda77f;
 }
 
+    /* Adds a green focus effect to modal inputs */
     #movieModal .form-control:focus,
     #movieModal .form-select:focus {
         border-color: #637e43;
         box-shadow: 0 0 0 0.2rem rgba(99, 126, 67, 0.2);
     }
+
+/* Sets the default movie index text color */
 .movie-index {
     color: #f3f0df;
 }
 
+    /* Sets heading colors throughout the movie index */
     .movie-index h1,
     .movie-index h2,
     .movie-index h3,
@@ -200,6 +237,7 @@
         color: #f0dfbd;
     }
 
+    /* Improves readability of paragraphs and secondary text */
     .movie-index p,
     .movie-index small,
     .movie-index .text-muted,
@@ -207,6 +245,7 @@
         color: #e0dfcb !important;
     }
 
+    /* Sets link colors and hover effects */
     .movie-index a:not(.btn) {
         color: #c5d99a;
     }
@@ -214,19 +253,22 @@
         .movie-index a:not(.btn):hover {
             color: #f0dfbd;
         }
-    .movie-modal-poster {
-        display: block;
-        width: 240px;
-        max-width: 100%;
-        max-height: 380px;
-        height: auto;
-        object-fit: contain;
-        object-position: center;
-        border: 1px solid #bda77f;
-        border-radius: 6px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+/* Enlarges and improves the movie poster inside the modal */
+.movie-modal-poster {
+    display: block;
+    width: 240px;
+    max-width: 100%;
+    max-height: 380px;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    border: 1px solid #bda77f;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
+/* Adjusts the modal poster for mobile screens */
 @media (max-width: 575.98px) {
     .movie-modal-poster {
         width: 200px;

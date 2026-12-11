@@ -1,41 +1,13 @@
 ﻿@model MoviesAdministration.Models.Movie
 
 @{
-    string image;
-
-    if (Model.Title.Contains("Spider-Man", StringComparison.OrdinalIgnoreCase))
-    {
-        image = "spidey.jpg";
-    }
-    else if (Model.Title.Contains("Batman", StringComparison.OrdinalIgnoreCase))
-    {
-        image = "batman.jpg";
-    }
-    else if (Model.Title.Contains("Obsession", StringComparison.OrdinalIgnoreCase))
-    {
-        image = "obsession.jpeg";
-    }
-    else
-    {
-        image = "movies1.jpg";
-    }
-
-    string imageUrl;
-
-    if (!string.IsNullOrWhiteSpace(Model.ImageBlobName))
-    {
-        imageUrl = Url.Action(
-            "Image",
-            "Movies",
-            new { blobName = Model.ImageBlobName }
-        ) ?? Url.Content($"~/images/{image}");
-    }
-    else
-    {
-        imageUrl = Url.Content($"~/images/{image}");
-    }
+    // Get uploaded poster
+    string? imageUrl = string.IsNullOrWhiteSpace(Model.ImageBlobName)
+        ? null
+        : Url.Action("Image", "Movies", new { blobName = Model.ImageBlobName });
 }
 
+<!-- Header -->
 <div class="modal-header">
     <div>
         <div class="text-uppercase text-muted small fw-semibold mb-1">
@@ -54,16 +26,26 @@
     </button>
 </div>
 
+<!-- Movie Details -->
 <div class="modal-body">
     <div class="row g-4 align-items-start">
 
+        <!-- Poster -->
         <div class="col-md-auto text-center">
-            <img src="@imageUrl"
-                 alt="@Model.Title poster"
-                 class="movie-modal-poster"
-                 loading="lazy" />
+            @if (!string.IsNullOrWhiteSpace(imageUrl))
+            {
+                <img src="@imageUrl"
+                     alt="@Model.Title poster"
+                     class="movie-modal-poster"
+                     loading="lazy" />
+            }
+            else
+            {
+                <span class="text-muted">No poster available</span>
+            }
         </div>
 
+        <!-- Movie Information -->
         <div class="col-md">
             <dl class="row mb-0">
 
@@ -98,6 +80,7 @@
     </div>
 </div>
 
+<!-- Footer -->
 <div class="modal-footer">
 
     @if (User.IsInRole("critic"))

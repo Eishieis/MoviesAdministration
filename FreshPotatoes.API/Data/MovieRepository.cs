@@ -1,4 +1,5 @@
-﻿using Dapper;
+﻿
+using Dapper;
 using Microsoft.Data.SqlClient;
 using FreshPotatoes.API.Models;
 
@@ -34,10 +35,27 @@ namespace FreshPotatoes.API.Data
                     m.RuntimeHours,
                     m.RuntimeMinutes,
                     m.ReleaseDate,
-                    m.ImageBlobName
+                    m.ImageBlobName,
+                    COALESCE(
+                        AVG(CASE
+                            WHEN r.IsPublished = 1 THEN CAST(r.Rating AS FLOAT)
+                        END),
+                        0
+                    ) AS AverageCriticScore
                 FROM Movies m
                 LEFT JOIN Genres g ON m.GenreId = g.Id
                 LEFT JOIN AudienceRatings a ON m.AudienceRatingId = a.Id
+                LEFT JOIN MovieReviews r ON m.Id = r.MovieId
+                GROUP BY
+                    m.Id,
+                    m.Title,
+                    m.Synopsis,
+                    g.Name,
+                    a.Name,
+                    m.RuntimeHours,
+                    m.RuntimeMinutes,
+                    m.ReleaseDate,
+                    m.ImageBlobName
                 ORDER BY m.ReleaseDate DESC;";
 
             return await connection.QueryAsync<MovieResponse>(sql);
@@ -57,11 +75,28 @@ namespace FreshPotatoes.API.Data
                     m.RuntimeHours,
                     m.RuntimeMinutes,
                     m.ReleaseDate,
-                    m.ImageBlobName
+                    m.ImageBlobName,
+                    COALESCE(
+                        AVG(CASE
+                            WHEN r.IsPublished = 1 THEN CAST(r.Rating AS FLOAT)
+                        END),
+                        0
+                    ) AS AverageCriticScore
                 FROM Movies m
                 LEFT JOIN Genres g ON m.GenreId = g.Id
                 LEFT JOIN AudienceRatings a ON m.AudienceRatingId = a.Id
-                WHERE m.Id = @Id;";
+                LEFT JOIN MovieReviews r ON m.Id = r.MovieId
+                WHERE m.Id = @Id
+                GROUP BY
+                    m.Id,
+                    m.Title,
+                    m.Synopsis,
+                    g.Name,
+                    a.Name,
+                    m.RuntimeHours,
+                    m.RuntimeMinutes,
+                    m.ReleaseDate,
+                    m.ImageBlobName;";
 
             var movie = await connection.QuerySingleOrDefaultAsync<MovieResponse>(
                 movieSql, new { Id = id });

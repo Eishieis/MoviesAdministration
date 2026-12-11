@@ -1,11 +1,14 @@
-﻿@model MoviesAdministration.Models.Movie
+﻿
+@model MoviesAdministration.Models.Movie
 
+<!-- Modal Header -->
 <div class="modal-header">
     <div>
         <div class="text-muted small">FreshPotatoes / Database</div>
         <h2 class="modal-title fs-5" id="movieModalLabel">Add Movie</h2>
     </div>
 
+    <!-- Closes the modal -->
     <button type="button"
             class="btn-close"
             data-bs-dismiss="modal"
@@ -13,6 +16,7 @@
     </button>
 </div>
 
+<!-- Movie creation form -->
 <form asp-controller="Movies"
       asp-action="Create"
       method="post"
@@ -21,10 +25,12 @@
 
     <div class="modal-body">
 
+        
         <div asp-validation-summary="ModelOnly"
              class="text-danger mb-3">
         </div>
 
+        <!-- Movie Title -->
         <div class="mb-3">
             <label asp-for="Title" class="form-label">Title</label>
             <input asp-for="Title"
@@ -33,6 +39,7 @@
             <span asp-validation-for="Title" class="text-danger"></span>
         </div>
 
+        <!-- Movie Synopsis -->
         <div class="mb-3">
             <label asp-for="Synopsis" class="form-label">Synopsis</label>
             <textarea asp-for="Synopsis"
@@ -42,10 +49,13 @@
             <span asp-validation-for="Synopsis" class="text-danger"></span>
         </div>
 
+        <!-- Genre and Audience Rating -->
         <div class="row">
+
             <div class="col-md-6 mb-3">
                 <label asp-for="GenreId" class="form-label">Genre</label>
 
+                <!-- Loads available genres -->
                 <select asp-for="GenreId" class="form-select">
                     <option value="">Select a genre</option>
 
@@ -63,6 +73,7 @@
                     Audience Rating
                 </label>
 
+                <!-- Loads available audience ratings -->
                 <select asp-for="AudienceRatingId" class="form-select">
                     <option value="">Select an audience rating</option>
 
@@ -75,9 +86,12 @@
                 <span asp-validation-for="AudienceRatingId"
                       class="text-danger"></span>
             </div>
+
         </div>
 
+        <!-- Movie Runtime and Release Date -->
         <div class="row">
+
             <div class="col-md-4 mb-3">
                 <label asp-for="RuntimeHours" class="form-label">
                     Runtime Hours
@@ -120,11 +134,14 @@
                 <span asp-validation-for="ReleaseDate"
                       class="text-danger"></span>
             </div>
+
         </div>
 
+        <!-- Movie Poster Upload -->
         <div class="mb-3">
             <label for="imageFile" class="form-label">Movie Image</label>
 
+            <!-- Allows users to select an image from File Explorer -->
             <input type="file"
                    id="imageFile"
                    name="imageFile"
@@ -135,6 +152,7 @@
                 Select a JPG, PNG, GIF, or WebP image. Maximum size: 5 MB.
             </div>
 
+            <!-- Displays image upload validation errors -->
             @Html.ValidationMessage(
                 "imageFile",
                 "",
@@ -143,16 +161,21 @@
 
     </div>
 
+    <!-- Modal Footer -->
     <div class="modal-footer">
+
+        <!-- Cancels movie creation -->
         <button type="button"
                 class="btn btn-outline-secondary"
                 data-bs-dismiss="modal">
             Cancel
         </button>
 
+        <!-- Submits the movie form -->
         <button type="submit" class="btn btn-primary">
             Save Movie
         </button>
+
     </div>
 
 </form>

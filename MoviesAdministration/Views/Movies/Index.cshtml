@@ -10,7 +10,9 @@
 <div class="container-fluid px-3 px-lg-4 py-4 movie-index"
      data-open-create="@openCreate.ToString().ToLowerInvariant()">
 
+    <!-- Page Header -->
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
         <div>
             <div class="text-uppercase text-muted small fw-semibold mb-1">
                 FreshPotatoes / Database
@@ -20,11 +22,15 @@
 
             @if (isAdministrator)
             {
-                <p class="text-muted mb-0">View and manage movie records.</p>
+                <p class="text-muted mb-0">
+                    View and manage movie records.
+                </p>
             }
             else
             {
-                <p class="text-muted mb-0">Browse and view movie information.</p>
+                <p class="text-muted mb-0">
+                    Browse and view movie information.
+                </p>
             }
         </div>
 
@@ -37,8 +43,10 @@
                 Add Movie
             </button>
         }
+
     </div>
 
+    <!-- Movie List -->
     <div id="movie-list-container">
 
         <div class="text-muted small mb-3">
@@ -73,26 +81,8 @@
 
                         @foreach (var movie in Model)
                         {
-                            string image;
-
-                            if (movie.Title.Contains("Spider-Man", StringComparison.OrdinalIgnoreCase))
-                            {
-                                image = "spidey.jpg";
-                            }
-                            else if (movie.Title.Contains("Batman", StringComparison.OrdinalIgnoreCase))
-                            {
-                                image = "batman.jpg";
-                            }
-                            else if (movie.Title.Contains("Obsession", StringComparison.OrdinalIgnoreCase))
-                            {
-                                image = "obsession.jpeg";
-                            }
-                            else
-                            {
-                                image = "movies1.jpg";
-                            }
-
-                            string imageUrl;
+                            // Gets the uploaded movie poster.
+                            string? imageUrl = null;
 
                             if (!string.IsNullOrWhiteSpace(movie.ImageBlobName))
                             {
@@ -100,23 +90,35 @@
                                     "Image",
                                     "Movies",
                                     new { blobName = movie.ImageBlobName }
-                                ) ?? Url.Content($"~/images/{image}");
-                            }
-                            else
-                            {
-                                imageUrl = Url.Content($"~/images/{image}");
+                                );
                             }
 
                             <tr>
+
+                                <!-- Movie Poster -->
                                 <td>
-                                    <img src="@imageUrl"
-                                         alt="@movie.Title poster"
-                                         class="movie-thumbnail" />
+                                    @if (!string.IsNullOrWhiteSpace(imageUrl))
+                                    {
+                                        <img src="@imageUrl"
+                                             alt="@movie.Title poster"
+                                             class="movie-thumbnail" />
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">
+                                            No poster
+                                        </span>
+                                    }
                                 </td>
 
-                                <td class="fw-semibold">@movie.Title</td>
+                                <!-- Movie Information -->
+                                <td class="fw-semibold">
+                                    @movie.Title
+                                </td>
 
-                                <td>@movie.Genre?.Name</td>
+                                <td>
+                                    @movie.Genre?.Name
+                                </td>
 
                                 <td>
                                     <span class="badge bg-light text-dark border">
@@ -132,9 +134,11 @@
                                     @movie.ReleaseDate.ToString("MMM dd, yyyy")
                                 </td>
 
+                                <!-- CRUD Actions -->
                                 <td>
                                     <div class="d-flex flex-wrap gap-2">
 
+                                        <!-- View Movie -->
                                         <button type="button"
                                                 class="btn btn-primary btn-sm js-movie-modal"
                                                 data-modal-type="view"
@@ -144,6 +148,7 @@
 
                                         @if (isAdministrator)
                                         {
+                                            <!-- Edit Movie -->
                                             <button type="button"
                                                     class="btn btn-warning btn-sm js-movie-modal"
                                                     data-modal-type="edit"
@@ -151,6 +156,7 @@
                                                 Edit
                                             </button>
 
+                                            <!-- Delete Movie -->
                                             <button type="button"
                                                     class="btn btn-danger btn-sm js-movie-modal"
                                                     data-modal-type="delete"
@@ -161,18 +167,22 @@
 
                                     </div>
                                 </td>
+
                             </tr>
                         }
 
                     </tbody>
+
                 </table>
 
             </div>
         }
 
     </div>
+
 </div>
 
+<!-- Movie Modal -->
 <div class="modal fade"
      id="movieModal"
      tabindex="-1"
@@ -180,13 +190,20 @@
      aria-hidden="true">
 
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
         <div class="modal-content" id="movieModalContent">
-            <div class="modal-body p-4">Loading...</div>
+
+            <div class="modal-body p-4">
+                Loading...
+            </div>
+
         </div>
+
     </div>
 
 </div>
 
-@section Scripts {
+@section Scripts
+{
     <script src="~/js/movies.js" asp-append-version="true"></script>
 }

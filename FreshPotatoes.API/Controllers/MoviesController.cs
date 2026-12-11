@@ -1,5 +1,8 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿
+using Microsoft.AspNetCore.Mvc;
 using FreshPotatoes.API.Data;
+using MoviesAdministration.Services;
+using System.Threading;
 
 namespace FreshPotatoes.API.Controllers
 {
@@ -8,10 +11,14 @@ namespace FreshPotatoes.API.Controllers
     public class MoviesController : ControllerBase
     {
         private readonly MovieRepository _repository;
+        private readonly BlobStorageService _blobStorage;
 
-        public MoviesController(MovieRepository repository)
+        public MoviesController(
+            MovieRepository repository,
+            BlobStorageService blobStorage)
         {
             _repository = repository;
+            _blobStorage = blobStorage;
         }
 
         // GET: api/movies
@@ -35,6 +42,33 @@ namespace FreshPotatoes.API.Controllers
             }
 
             return Ok(movie);
+        }
+
+        // GET: api/movies/image/filename.jpg
+        [HttpGet("image/{blobName}")]
+        public async Task<IActionResult> GetMovieImage(
+            string blobName,
+            CancellationToken cancellationToken)
+        {
+            if (string.IsNullOrWhiteSpace(blobName) ||
+                blobName.Contains('/') ||
+                blobName.Contains('\\'))
+            {
+                return BadRequest();
+            }
+
+            var image = await _blobStorage.DownloadAsync(
+                blobName,
+                cancellationToken);
+
+            if (image == null)
+            {
+                return NotFound();
+            }
+
+            return File(
+                image.Content,
+                image.Details.ContentType ?? "application/octet-stream");
         }
     }
 }

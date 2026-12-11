@@ -13,19 +13,24 @@ using System.Threading.Tasks;
 
 namespace MoviesAdministration.Controllers
 {
+    // Allow administrators and critics to access movies.
     [Authorize(Roles = "administrator,critic")]
     public class MoviesController : Controller
     {
+        // Database and image storage.
         private readonly MovieDbContext _context;
         private readonly BlobStorageService _blobStorage;
 
+        // Maximum image size: 5 MB.
         private const long MaxImageSize = 5 * 1024 * 1024;
 
+        // Allowed image extensions.
         private static readonly string[] AllowedExtensions =
         {
             ".jpg", ".jpeg", ".png", ".gif", ".webp"
         };
 
+        // Allowed image types.
         private static readonly string[] AllowedContentTypes =
         {
             "image/jpeg",
@@ -34,6 +39,7 @@ namespace MoviesAdministration.Controllers
             "image/webp"
         };
 
+        // Initialize database and storage services.
         public MoviesController(
             MovieDbContext context,
             BlobStorageService blobStorage)
@@ -42,6 +48,7 @@ namespace MoviesAdministration.Controllers
             _blobStorage = blobStorage;
         }
 
+        // Load genre and rating options.
         private async Task LoadMovieOptionsAsync()
         {
             ViewBag.Genres = await _context.Genres
@@ -53,6 +60,7 @@ namespace MoviesAdministration.Controllers
                 .ToListAsync();
         }
 
+        // Check selected genre and rating.
         private async Task ValidateRelationships(Movie movie)
         {
             if (!await _context.Genres.AnyAsync(g => g.Id == movie.GenreId))
@@ -71,7 +79,7 @@ namespace MoviesAdministration.Controllers
             }
         }
 
-        // Both a and c can view movies.
+        // Display all movies.
         public async Task<IActionResult> Index(bool openCreate = false)
         {
             var movies = await _context.Movies
@@ -85,7 +93,7 @@ namespace MoviesAdministration.Controllers
             return View(movies);
         }
 
-        // Display movie details and total published reviews.
+        // Show movie details and review count.
         public async Task<IActionResult> DetailsModal(int id)
         {
             var movie = await _context.Movies
@@ -106,11 +114,12 @@ namespace MoviesAdministration.Controllers
             return PartialView("moviedetails", movie);
         }
 
-        // Display movie poster images.
+        // Load a movie poster.
         public async Task<IActionResult> Image(
             string? blobName,
             CancellationToken cancellationToken)
         {
+            // Check the image name.
             if (string.IsNullOrWhiteSpace(blobName) ||
                 blobName.Contains('/') ||
                 blobName.Contains('\\'))
@@ -132,7 +141,7 @@ namespace MoviesAdministration.Controllers
                 image.Details.ContentType ?? "application/octet-stream");
         }
 
-        // Only administrators can create movies.
+        // Show the create form.
         [Authorize(Roles = "administrator")]
         public async Task<IActionResult> Create()
         {
@@ -144,6 +153,7 @@ namespace MoviesAdministration.Controllers
             });
         }
 
+        // Save a new movie.
         [HttpPost]
         [Authorize(Roles = "administrator")]
         [ValidateAntiForgeryToken]
@@ -152,6 +162,7 @@ namespace MoviesAdministration.Controllers
             IFormFile? imageFile,
             CancellationToken cancellationToken)
         {
+            // Validate poster and movie details.
             ValidateImage(imageFile);
 
             await ValidateRelationships(movie);
@@ -162,6 +173,7 @@ namespace MoviesAdministration.Controllers
                 return PartialView("moviecreate", movie);
             }
 
+            // Upload the poster.
             if (imageFile != null && imageFile.Length > 0)
             {
                 try
@@ -188,7 +200,7 @@ namespace MoviesAdministration.Controllers
             return Json(new { success = true });
         }
 
-        // administrators.
+        // Show the edit form.
         [Authorize(Roles = "administrator")]
         public async Task<IActionResult> Edit(int id)
         {
@@ -204,6 +216,7 @@ namespace MoviesAdministration.Controllers
             return PartialView("movieedit", movie);
         }
 
+        // Update an existing movie.
         [HttpPost]
         [Authorize(Roles = "administrator")]
         [ValidateAntiForgeryToken]
@@ -213,6 +226,7 @@ namespace MoviesAdministration.Controllers
             IFormFile? imageFile,
             CancellationToken cancellationToken)
         {
+            // Check the movie ID.
             if (id != movie.Id)
             {
                 return BadRequest();
@@ -225,6 +239,7 @@ namespace MoviesAdministration.Controllers
                 return NotFound();
             }
 
+            // Validate the updated information.
             ValidateImage(imageFile);
 
             await ValidateRelationships(movie);
@@ -238,6 +253,7 @@ namespace MoviesAdministration.Controllers
                 return PartialView("movieedit", movie);
             }
 
+            // Upload a new poster if provided.
             if (imageFile != null && imageFile.Length > 0)
             {
                 try
@@ -261,6 +277,7 @@ namespace MoviesAdministration.Controllers
                 }
             }
 
+            // Update movie information.
             existingMovie.Title = movie.Title;
             existingMovie.Synopsis = movie.Synopsis;
             existingMovie.GenreId = movie.GenreId;
@@ -274,7 +291,7 @@ namespace MoviesAdministration.Controllers
             return Json(new { success = true });
         }
 
-        // Only administrators can delete movies.
+        // Show the delete confirmation.
         [Authorize(Roles = "administrator")]
         public async Task<IActionResult> Delete(int id)
         {
@@ -288,6 +305,7 @@ namespace MoviesAdministration.Controllers
             return PartialView("moviedelete", movie);
         }
 
+        // Delete a movie from the database.
         [HttpPost]
         [ActionName("Delete")]
         [Authorize(Roles = "administrator")]
@@ -308,6 +326,7 @@ namespace MoviesAdministration.Controllers
             return Json(new { success = true });
         }
 
+        // Check the uploaded image.
         private bool ValidateImage(IFormFile? imageFile)
         {
             if (imageFile == null || imageFile.Length == 0)
@@ -315,6 +334,7 @@ namespace MoviesAdministration.Controllers
                 return true;
             }
 
+            // Check image size.
             if (imageFile.Length > MaxImageSize)
             {
                 ModelState.AddModelError(
@@ -324,6 +344,7 @@ namespace MoviesAdministration.Controllers
                 return false;
             }
 
+            // Check image format.
             string extension =
                 Path.GetExtension(imageFile.FileName).ToLowerInvariant();
 
